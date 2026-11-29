@@ -1,0 +1,55 @@
+---
+import { intro } from '../content/copy';
+---
+
+<div id="intro" class="fixed inset-0 z-[300] overflow-hidden bg-bg">
+  <div id="intro-stage" class="absolute inset-0" aria-hidden="true">
+    <canvas id="intro-rain" class="absolute inset-0 h-full w-full opacity-0"></canvas>
+    <div id="intro-vignette" class="absolute inset-0"></div>
+    <div id="intro-grain" class="absolute inset-0 opacity-[0.06]"></div>
+    <div id="intro-text" class="absolute inset-0 flex items-center justify-center">
+      <div id="intro-block" class="whitespace-pre">
+        <div class="relative mb-[0.6em] text-[clamp(14px,1.6vw,22px)]">
+          <span id="intro-prompt" class="absolute right-full mr-[0.8em] font-medium text-accent opacity-0">&gt;</span>
+          <p id="intro-line-1" class="relative font-medium text-dim tracking-[0.12em]">{intro.line}</p>
+        </div>
+        <p id="intro-line-2" class="relative font-extrabold text-strong text-[clamp(32px,5.2vw,84px)] leading-[1.1] tracking-[0.02em]">{intro.name}</p>
+        <div id="intro-cursor" class="absolute top-1/2 h-[1em] w-[0.55em] -translate-y-1/2 ml-[0.08em] bg-body opacity-0"></div>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div data-letterbox="top" class="absolute inset-x-0 top-0 h-[12vh] bg-black"></div>
+    <div data-letterbox="bottom" class="absolute inset-x-0 bottom-0 h-[12vh] bg-black"></div>
+  </div>
+  <div id="intro-progress" aria-hidden="true" class="absolute bottom-[6vh] left-1/2 z-10 h-px w-[120px] -translate-x-1/2 bg-line opacity-0">
+    <div class="h-full w-full origin-left scale-x-0 bg-dim"></div>
+  </div>
+  <p role="status" class="sr-only" aria-label={intro.announcement}>{intro.announcement}</p>
+</div>
+
+<style is:global>
+  #intro {
+    animation: intro-failsafe 0s 12s forwards;
+  }
+  @keyframes intro-failsafe {
+    to {
+      visibility: hidden;
+    }
+  }
+  #intro-vignette {
+    background: radial-gradient(ellipse at center, transparent 35%, rgb(var(--c-bg) / 0.85) 100%);
+  }
+  #intro-line-1 > span,
+  #intro-line-2 > span {
+    transition: color 80ms;
+  }
+  #intro-line-1 > span.is-fresh {
+    color: rgb(var(--c-strong));
+    transition: none;
+  }
+  #intro-line-2 > span.is-running {
+    color: rgb(var(--c-dim));
+    transition: none;
+  }
+</style>

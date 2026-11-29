@@ -1,0 +1,7 @@
+#intro {
+  display: none !important;
+}
+[data-scrollable-content].blocked {
+  height: auto !important;
+  overflow: visible !important;
+}

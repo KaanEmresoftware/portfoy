@@ -1,0 +1,58 @@
+---
+import { highlightedLayer, layers, layersSection } from '../content/copy';
+
+interface Props {
+  behindCanvas?: boolean;
+}
+const { behindCanvas = false } = Astro.props;
+const height = 'h-[300dvh] md:h-[400dvh]';
+---
+
+{behindCanvas ? (
+  <div data-section="layers" class={height}></div>
+) : (
+  <section id="section-layers" data-section="layers" class={`relative ${height}`} aria-labelledby="layers-heading">
+    <div class="sticky top-0 flex h-[100dvh] flex-col justify-center overflow-hidden px-[calc(var(--grid-gap)/2)]">
+      <div class="max-w-[calc(var(--column-width)*4)] min-w-64 mb-[4vh]">
+        <h2 id="layers-heading" class="sr-only">{layersSection.heading}</h2>
+        <p class="text-body">{layersSection.paragraph}</p>
+      </div>
+      <ul class="grid grid-cols-4 gap-x-[var(--grid-gap)] gap-y-4 md:grid-cols-8 [--layer-w:calc((100vw-var(--grid-gap)*4)/4)] md:[--layer-w:calc((100vw-var(--grid-gap)*8)/8)]">
+        {layers.map((layer) => {
+          const hot = layer.id === highlightedLayer;
+          return (
+            <li class="flex min-w-0 flex-col items-center">
+              <div class="h-[calc(var(--layer-w)*1.31)] w-full" data-layer-image>
+                <div aria-hidden="true" class={`layer-card layer-${layer.pattern} w-full aspect-[3/2] border ${hot ? 'border-accent' : 'border-line-strong'}`}></div>
+              </div>
+              <div data-layer-label class="flex w-full flex-col items-center text-center">
+                <span aria-hidden="true" class="h-4 md:h-[calc(var(--s)*96)] md:max-h-24 border-l border-dashed border-line-strong"></span>
+                <p class="label mt-2 text-xs text-strong">{layer.name}</p>
+                <p class="mt-1 text-xs text-body max-md:sr-only">{layer.description}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .layer-card {
+    transform: skewY(-30deg) scaleY(1.1);
+    transform-origin: top right;
+  }
+  .layer-card { --ink: #4b535a; --fill: #1d2226; }
+  .layer-rows { background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 8px), var(--fill); }
+  .layer-columns { background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px), var(--fill); }
+  .layer-diagonal { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 9px), var(--fill); }
+  .layer-dots { background: radial-gradient(var(--ink) 1px, transparent 1.5px) 0 0 / 9px 9px, var(--fill); }
+  .layer-hatch { background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 7px), var(--fill); }
+  .layer-bars { background: repeating-linear-gradient(0deg, var(--ink) 0 3px, transparent 3px 12px), var(--fill); }
+  .layer-bigdots { background: radial-gradient(var(--ink) 2px, transparent 2.5px) 0 0 / 12px 12px, var(--fill); }
+  .layer-grid {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 8px), var(--fill);
+  }
+</style>

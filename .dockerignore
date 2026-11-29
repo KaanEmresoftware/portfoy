@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+test-output
+.git
+.DS_Store
+.env
+*.log

@@ -1,0 +1,29 @@
+---
+import { contact, links, owner } from '../content/copy';
+
+const rows = [
+  { key: 'github', href: links.github, text: `github.com/${owner.username}` },
+  { key: 'linkedin', href: links.linkedin, text: `linkedin.com/in/${owner.linkedin}` },
+];
+---
+
+<footer id="footer" class="relative h-[100dvh] overflow-hidden px-[max(16px,var(--grid-gap))] pt-[max(80px,calc(var(--s)*110))]">
+  <h2 class="font-extrabold leading-none text-strong text-[max(44px,calc(var(--s)*112))]" lang="en">
+    {contact.heading}<span data-caret class="text-body">_</span>
+  </h2>
+  <div class="mt-[calc(var(--s)*40)] w-full max-w-[max(320px,calc(var(--s)*640))] border border-line-strong bg-surface p-3 text-xs leading-[1.7] md:p-4 md:text-body md:leading-[2]">
+    <p class="text-dim">{contact.prompt} <span class="text-strong">whoami</span></p>
+    <p>{contact.whoami}</p>
+    <p class="text-dim">{contact.prompt} <span class="text-strong">contact --all</span></p>
+    <ul>
+      {rows.map((row) => (
+        <li class="break-all">
+          <a class="inline-block min-h-6 text-strong underline" href={row.href} target="_blank" rel="noopener noreferrer">{row.key}</a>
+          <span class="text-dim"> → </span>{row.text}
+        </li>
+      ))}
+    </ul>
+    <div id="footer-output" aria-live="polite" class="max-h-[5lh] md:max-h-[7lh] overflow-hidden whitespace-pre-wrap break-words"></div>
+    <p class="text-dim">{contact.prompt} <span data-caret class="inline-block h-[1em] w-[0.6em] bg-body align-middle"></span></p>
+  </div>
+</footer>

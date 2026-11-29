@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import hostHeaders from '../../public/_headers?raw';
+import { asset } from '../scripts/asset';
+import DesignGrid from '../components/DesignGrid.astro';
+import Footer from '../components/Footer.astro';
+import Intro from '../components/Intro.astro';
+import LaptopOverlay from '../components/LaptopOverlay.astro';
+import LaptopSection from '../components/LaptopSection.astro';
+import LayersSection from '../components/LayersSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ScanSection from '../components/ScanSection.astro';
+import ScrollRuler from '../components/ScrollRuler.astro';
+import Terminal from '../components/Terminal.astro';
+
+const fonts = ['jetbrains-mono-latin-ext-400-normal', 'inter-latin-ext-wght-normal', 'jetbrains-mono-latin-400-normal', 'jetbrains-mono-latin-800-normal', 'inter-latin-wght-normal'];
+const policy = hostHeaders
+  .match(/Content-Security-Policy: (.*)/)![1]!
+  .split('; ')
+  .filter((rule) => !rule.startsWith('frame-ancestors') && rule !== 'upgrade-insecure-requests')
+  .join('; ');
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Kaan Emre Atmaca: yazılım mühendisliği öğrencisi ve siber güvenlik analisti." />
+    <link rel="icon" href="data:," />
+    <noscript><link rel="stylesheet" href={asset('noscript.css')} /></noscript>
+    {fonts.map((font) => <link rel="preload" href={asset(`fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin />)}
+    <meta property="og:title" content="Kaan Emre Atmaca · Yazılım Mühendisi" />
+    <title>Kaan Emre Atmaca · Yazılım Mühendisi</title>
+  </head>
+  <body>
+    <div id="scroll-container" tabindex="0" role="region" aria-label="Portfolyo" class="relative h-[100dvh] overflow-y-scroll overflow-x-hidden">
+      <div id="scroll-content" class="relative">
+        <div data-scrollable-content class="blocked">
+          <DesignGrid />
+          <ScrollRuler />
+
+          <div id="back-layer" class="absolute left-0 top-0 z-[5] w-full">
+            <div aria-hidden="true">
+              <LaptopSection behindCanvas />
+              <ProjectsSection behindCanvas />
+              <LayersSection behindCanvas />
+            </div>
+            <ScanSection />
+          </div>
+
+          <main id="content" class="relative z-[19]">
+            <div id="laptop-section-mask" aria-hidden="true" class="absolute left-0 top-0 -z-10 h-[800dvh] w-full bg-bg opacity-0 pointer-events-none"></div>
+            <LaptopSection />
+            <LaptopOverlay />
+            <ProjectsSection />
+            <LayersSection />
+            <div data-section="scan" aria-hidden="true" class="h-[var(--scan-section-height)]"></div>
+            <Footer />
+          </main>
+
+          <canvas id="webgl" class="fixed inset-0 z-10 h-full w-full pointer-events-none" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+    <Intro />
+    <Terminal />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

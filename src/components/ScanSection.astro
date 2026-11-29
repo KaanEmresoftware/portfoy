@@ -1,0 +1,35 @@
+---
+import { scanSection } from '../content/copy';
+---
+
+<section id="section-scan" data-section="scan" class="relative h-[var(--scan-section-height)]" aria-labelledby="scan-heading">
+  <div class="sticky top-0 z-20 h-[100dvh]">
+    <div class="absolute left-0 top-[max(104px,calc(var(--s)*110))] design-grid w-full">
+      <div class="col-start-1 col-end-13 md:col-end-4">
+        <h2 id="scan-heading" class="sr-only">{scanSection.heading}</h2>
+        <p class="sr-only">{scanSection.description}</p>
+      </div>
+    </div>
+    <div class="design-grid h-full items-center">
+      <div id="scan-element" aria-hidden="true" class="col-start-2 col-end-12 md:col-start-4 md:col-end-10 aspect-[3/2]"></div>
+    </div>
+    <div id="scan-data-mask" aria-hidden="true" class="absolute left-0 top-[var(--scan-padding-y)] hidden md:block h-[var(--scan-element-height)] w-[calc(var(--column-width)*3)] origin-top bg-bg"></div>
+    <div aria-hidden="true" class="absolute bottom-0 left-0 w-full h-[var(--scan-padding-y)] bg-bg"></div>
+    <div class="grid *:[grid-area:1/1] *:self-start absolute left-[calc(var(--column-width)+var(--grid-gap)*1.5)] right-3 top-[calc(var(--scan-padding-y)+var(--scan-element-height)+12px)] md:left-auto md:right-[var(--grid-gap)] md:top-[var(--scan-padding-y)] md:w-[calc(var(--column-width)*2.5)]">
+      <p id="scan-finding" class="invisible opacity-0 transition-opacity duration-300 label border border-warn px-2 py-1 text-xs text-warn">{scanSection.finding}</p>
+      <p id="scan-fixed" class="invisible opacity-0 transition-opacity duration-300 label border border-line-strong px-2 py-1 text-xs text-body">{scanSection.fixed}</p>
+    </div>
+  </div>
+  <ol id="scan-steps" class="absolute left-0 z-10 flex w-full flex-col md:w-[calc(var(--column-width)*3)]">
+    {scanSection.steps.map((step) => (
+      <li class="label sticky top-[var(--scan-steps-top)] flex-1 bg-bg pl-[calc(var(--column-width)+var(--grid-gap)*1.5)] md:pl-[var(--grid-gap)] text-sm text-body">{step}</li>
+    ))}
+  </ol>
+</section>
+
+<style is:global>
+  #scan-steps {
+    top: calc(var(--scan-steps-top) + 0.2 * (var(--scan-section-height) - 100dvh));
+    height: calc(4 * var(--scan-element-height));
+  }
+</style>

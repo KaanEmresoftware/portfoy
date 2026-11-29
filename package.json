@@ -1,0 +1,39 @@
+{
+  "name": "portfoy",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "atlas": "node scripts/build-atlas.mjs",
+    "predev": "node scripts/build-atlas.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/check-security.mjs && node scripts/build-atlas.mjs",
+    "build": "astro check && astro build",
+    "preview": "node scripts/serve.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "check:security": "node scripts/check-security.mjs",
+    "postbuild": "node scripts/check-security.mjs --dist"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "cannon-es": "^0.20.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.29",
+    "lil-gui": "^0.19.2",
+    "tailwindcss": "^4.3.5",
+    "three": "0.168.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@types/three": "0.168.0",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

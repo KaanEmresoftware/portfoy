@@ -1,0 +1,17 @@
+---
+import { contact, terminal } from '../content/copy';
+---
+
+<dialog id="terminal-overlay" aria-modal="true" aria-labelledby="terminal-title" class="fixed inset-0 m-auto h-[min(80dvh,560px)] w-[min(94vw,760px)] border border-line-strong bg-surface p-0 text-body backdrop:bg-bg/80">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b border-line px-4">
+      <h2 id="terminal-title" class="label text-xs text-dim">{terminal.title}</h2>
+      <button id="terminal-close" type="button" class="label min-h-11 min-w-11 text-xs text-dim" aria-label="Terminali kapat">esc ✕</button>
+    </div>
+    <div id="terminal-output" role="log" aria-live="polite" class="flex-1 overflow-y-auto whitespace-pre-wrap break-words px-4 py-3 text-[13px] leading-[1.8]"></div>
+    <form id="terminal-form" class="flex items-center gap-2 border-t border-line focus-within:border-dim px-4 text-[13px]">
+      <label for="terminal-input" class="text-dim"><span aria-hidden="true">{contact.prompt}</span><span class="sr-only">Komut</span></label>
+      <input id="terminal-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" class="min-h-11 min-w-0 flex-1 bg-transparent !outline-none text-base text-strong md:text-[13px]" />
+    </form>
+  </div>
+</dialog>

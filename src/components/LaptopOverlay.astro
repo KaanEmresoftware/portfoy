@@ -1,0 +1,28 @@
+---
+import { teardown } from '../content/copy';
+
+const bracket = 'absolute h-[calc(var(--s)*20)] w-[calc(var(--s)*20)] min-h-3 min-w-3 border-line-strong';
+const scaler = 'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 invisible pointer-events-none aspect-square';
+---
+
+<div data-cta class="invisible opacity-0 transition-opacity duration-300 fixed left-0 top-[16vh] md:top-[50vh] design-grid w-full pointer-events-none text-body">
+  <p class="col-start-1 col-end-7 md:col-end-3 pointer-coarse:hidden">{teardown.cta[0]}<br />{teardown.cta[1]}</p>
+  <p class="col-start-1 col-end-7 md:col-end-3 hidden pointer-coarse:block">{teardown.ctaTouch[0]}<br />{teardown.ctaTouch[1]}</p>
+  <span class="hidden md:block col-start-3 col-end-4 self-center border-b border-dashed border-line-strong"></span>
+</div>
+
+<div id="laptop-scaler" class={`${scaler} w-[60vw] md:w-[42vw] lg:w-[38vw]`} aria-hidden="true"></div>
+<div id="helix-scaler" class={`${scaler} w-[30vw] lg:w-[40vw]`} aria-hidden="true"></div>
+
+<div id="part-viewer-container" class="invisible opacity-0 transition-opacity duration-300 fixed bottom-16 md:bottom-[calc(var(--s)*60)] left-0 w-full design-grid items-end pointer-events-none">
+  <div class="row-start-1 col-start-1 col-end-8 md:col-start-10 md:col-end-13">
+    <p id="part-viewer-name" class="label text-sm text-accent" lang="en"></p>
+    <p id="part-viewer-skill" class="mt-1 text-body font-bold text-strong"></p>
+    <p id="part-viewer-description" class="mt-1 text-sm" aria-live="polite"></p>
+  </div>
+  <div id="part-viewer" class="relative row-start-1 md:row-start-2 md:mt-3 col-start-9 col-end-13 md:col-start-10 aspect-square md:aspect-[4/3]">
+    <span class={`${bracket} top-0 left-0 border-t border-l`}></span>
+    <span class={`${bracket} top-0 right-0 border-t border-r`}></span>
+    <span class={`${bracket} bottom-0 left-0 border-b border-l`}></span>
+  </div>
+</div>

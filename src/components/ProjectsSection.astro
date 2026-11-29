@@ -1,0 +1,58 @@
+---
+import { isFilled, links, owner, projects, projectsSection } from '../content/copy';
+
+interface Props {
+  behindCanvas?: boolean;
+}
+const { behindCanvas = false } = Astro.props;
+const paragraph = { 'data-animation': 'paragraph', 'data-animation-threshold': '-60px' };
+const { head } = projectsSection;
+const cell = 'px-1 py-[calc(var(--s)*20)] text-left align-top';
+const githubText = `github.com/${owner.username} →`;
+---
+
+<section id={behindCanvas ? undefined : 'section-projects'} data-section="projects" class={`relative py-[50vh] text-body ${behindCanvas ? 'invisible' : ''}`}>
+  <div class="design-grid items-start">
+    <div class="col-start-1 col-end-13 md:col-start-2 md:col-end-4" {...paragraph}>
+      <h2 class="sr-only">{projectsSection.heading}</h2>
+      <p>{projectsSection.paragraph}</p>
+    </div>
+    <div class="max-md:bg-bg/85 max-md:p-2 col-start-1 col-end-13 mt-[40vh] md:mt-0 md:col-start-8 md:row-start-1">
+      <div {...paragraph}><p>{projectsSection.summary}</p></div>
+      <table class="mt-[calc(var(--s)*60)] w-full table-fixed border-collapse text-sm">
+        <thead class="label text-xs text-strong">
+          <tr>
+            <th scope="col" class={`${cell} w-[38%]`}>{head.title}</th>
+            <th scope="col" class={`${cell} w-[38%]`}>{head.description}</th>
+            <th scope="col" class={`${cell} w-[24%]`}>{head.language}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((project, i) => (
+            <tr data-project-row={behindCanvas ? undefined : i} class="border-t border-line transition-colors data-[active=true]:bg-accent-dim/50">
+              <td class={`${cell} break-words`}>
+                {project.repo ? (
+                  <a class="inline-block min-h-6 text-strong underline underline-offset-4" href={project.repo} target="_blank" rel="noopener noreferrer">{project.title}</a>
+                ) : (
+                  <>
+                    <span class="block text-strong">{project.title}</span>
+                    <span class="text-xs text-dim">{projectsSection.privateRepo}</span>
+                  </>
+                )}
+              </td>
+              <td class={`${cell} break-words`}>
+                {project.description}
+                {isFilled(project.detail) && <span class="block text-dim">{project.detail}</span>}
+              </td>
+              <td class={`${cell} break-words text-dim`}>{project.language}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-6 border-t border-line pt-4">
+        <a class="inline-block min-h-6 text-strong underline" href={links.github} target="_blank" rel="noopener noreferrer">{githubText}</a>
+      </p>
+    </div>
+  </div>
+  <div class="h-[40vh]"></div>
+</section>
