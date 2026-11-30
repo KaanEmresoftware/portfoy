@@ -3,8 +3,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { Finish } from './LaptopFactory';
 
 const LOOKS: Record<Finish, [number, number, number, number]> = {
-  metal: [0x8d9298, 0.9, 0.42, 0.75],
-  trackpad: [0x767b81, 0.85, 0.3, 0.65],
+  metal: [0x9a9da2, 0.88, 0.36, 0.8],
+  trackpad: [0x8b8f94, 0.85, 0.34, 0.7],
   key: [0x17191c, 0.15, 0.55, 0.7],
   dark: [0x0c0e10, 0.3, 0.6, 0.5],
   glass: [0x050607, 0.1, 0.12, 0.35],

@@ -93,6 +93,8 @@ function part(name: PartName, x: number, y: number, z: number, ...children: Obje
   return group;
 }
 
+const OUTER = new Set(['bottom_case', 'top_case', 'keyboard', 'trackpad', 'lid']);
+
 const ROWS = [
   'esc:1.5 F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ⏻',
   '" 1 2 3 4 5 6 7 8 9 0 * - ⌫:1.5',
@@ -101,7 +103,7 @@ const ROWS = [
   'shift:2.25 Z X C V B N M Ö Ç . shift:2.25',
   'fn ctrl alt cmd:1.25 _:5 cmd:1.25 alt ◀ ▲ ▶',
 ];
-const KEYS = { width: 2.5, depth: 0.865, functionRow: 0.09, row: 0.155, gap: 0.022, height: 0.024 };
+const KEYS = { width: 2.5, depth: 0.865, functionRow: 0.09, row: 0.155, gap: 0.022, height: 0.012 };
 
 function keyboard(): Group {
   const unit = KEYS.width / 14.5;
@@ -136,7 +138,7 @@ function keyboard(): Group {
     for (const geometry of geometries) geometry.dispose();
     return mesh(merged, grey, 'key');
   });
-  return part('keyboard', 0, 0.272, -0.38, ...caps, legends);
+  return part('keyboard', 0, 0.264, -0.38, ...caps, legends);
 }
 
 function speaker(x: number): Mesh {
@@ -163,7 +165,7 @@ function ports(): Mesh[] {
     [1, -0.34, 0.19, 0.04],
     [1, -0.1, 0.13, 0.03],
   ];
-  return slots.map(([side, z, length, height]) => box(0.012, height, length, 0.08, 'dark', side * 1.501, 0.088, z));
+  return slots.map(([side, z, length, height]) => box(0.012, height * 0.7, length, 0.08, 'dark', side * 1.497, 0.162, z));
 }
 
 function fan(): Group {
@@ -200,26 +202,20 @@ function heatPipe(): Group {
 }
 
 function topCase(): Group {
-  const hinge = mesh(new CylinderGeometry(0.036, 0.036, 2.3, 24), 0.18, 'dark', 0, 0.045, -0.99);
+  const hinge = mesh(new CylinderGeometry(0.022, 0.022, 2.3, 24), 0.18, 'dark', 0, 0.028, -0.99);
   hinge.rotation.z = Math.PI / 2;
   return part(
     'top_case',
     0,
     0.22,
     0,
-    slab(3, 0.08, 2.05, 0.13, 0.3, 'metal', 0, 0, 0, 0.004),
+    slab(3, 0.055, 2.05, 0.13, 0.3, 'metal', 0, 0.0125, 0, 0.005),
     slab(2.54, 0.006, 0.9, 0.03, 0.16, 'dark', 0, 0.039, -0.38),
     slab(0.42, 0.006, 0.035, 0.015, 0.18, 'dark', 0, 0.039, 0.995),
     hinge,
     speaker(-1.37),
     speaker(1.37),
   );
-}
-
-function walls(): Mesh {
-  const ring = roundedRect(new Shape(), 3, 2.05, 0.13);
-  ring.holes.push(roundedRect(new Path(), 2.9, 1.95, 0.09));
-  return mesh(slabGeometry(ring, 0.05, 0.001), 0.2, 'metal', 0, 0.107, 0);
 }
 
 function bezel(): Mesh {
@@ -230,12 +226,12 @@ function bezel(): Mesh {
 
 export function createLaptop(): Group {
   const root = new Group();
-  const feet = [-1.15, 1.15].flatMap((x) => [-0.75, 0.75].map((z) => slab(0.34, 0.024, 0.08, 0.035, 0.1, 'dark', x, 0.023, z)));
+  const feet = [-1.15, 1.15].flatMap((x) => [-0.75, 0.75].map((z) => slab(0.34, 0.016, 0.08, 0.035, 0.1, 'dark', x, 0.11, z)));
   const cells = [-0.4, 0.4].map((x) => box(0.025, 0.006, 0.76, 0.12, 'dark', x, 0.047, 0));
   const lens = mesh(new CylinderGeometry(0.018, 0.018, 0.034, 24), 0.2, 'lens');
 
   root.add(
-    part('bottom_case', 0, 0.05, 0, slab(3, 0.05, 2.05, 0.13, 0.2, 'metal', 0, 0.06, 0, 0.003), walls(), ...ports(), ...feet),
+    part('bottom_case', 0, 0.05, 0, slab(3, 0.04, 2.05, 0.13, 0.2, 'metal', 0, 0.135, 0, 0.016), ...ports(), ...feet),
     part('battery', 0, 0.145, 0.5, box(2.4, 0.07, 0.8, 0.34, 'battery'), ...cells),
     part('motherboard', 0, 0.12, -0.45, box(2.8, 0.04, 1, 0.27, 'board')),
     part('cpu', -0.1, 0.16, -0.45, box(0.3, 0.04, 0.3, 0.62, 'chip'), box(0.18, 0.008, 0.18, 0.72, 'metal', 0, 0.022, 0)),
@@ -249,18 +245,23 @@ export function createLaptop(): Group {
     fan(),
     topCase(),
     keyboard(),
-    part('trackpad', 0, 0.262, 0.53, slab(1.16, 0.006, 0.66, 0.04, 0.42, 'trackpad')),
+    part('trackpad', 0, 0.261, 0.52, slab(1.4, 0.004, 0.82, 0.05, 0.42, 'trackpad')),
   );
 
   const lid = new Group();
   lid.name = 'lid';
-  lid.position.set(0, 0.3, -1);
+  lid.position.set(0, 0.275, -1);
   lid.add(
-    part('lid_back', 0, 0.058, 1, slab(3, 0.055, 2.05, 0.13, 0.24, 'metal')),
+    part('lid_back', 0, 0.046, 1, slab(3, 0.03, 2.05, 0.13, 0.24, 'metal')),
     part('bezel', 0, 0.02, 1, bezel()),
     part('display_panel', 0, 0.022, 1, box(2.72, 0.02, 1.77, 0.46, 'glass')),
     part('webcam', 0, 0.006, 1.935, slab(0.16, 0.026, 0.05, 0.022, 0.66, 'glass'), lens),
   );
   root.add(lid);
+  for (const child of root.children) {
+    if (OUTER.has(child.name)) continue;
+    child.position.y = 0.17 + (child.position.y - 0.1) * 0.55;
+    child.scale.y = 0.55;
+  }
   return root;
 }

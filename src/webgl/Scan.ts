@@ -46,7 +46,7 @@ export class Scan implements SceneComponent {
 
   setupScroll(): void {
     gsap.set(this.element, { scale: 4 / 6 });
-    gsap
+    const timeline = gsap
       .timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: '#section-scan', start: 'top top', end: 'bottom bottom', scrub: true },
@@ -54,6 +54,7 @@ export class Scan implements SceneComponent {
       .to(this.element, { scale: 1, duration: 0.2 }, 0)
       .to('#scan-data-mask', { scaleY: 0, duration: 0.2 }, 0)
       .to(this.mesh.material.uniforms.uProgress!, { value: 1, duration: 0.8 }, 0.2);
+    if (window.matchMedia('(max-width: 767px)').matches) timeline.fromTo('#scan-steps', { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.18);
   }
 
   onResize(): void {

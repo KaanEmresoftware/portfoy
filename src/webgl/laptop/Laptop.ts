@@ -323,8 +323,9 @@ export class Laptop implements SceneComponent {
     const scale = this.root.scale.x;
     const { camera } = this.stage;
     const tan = Math.tan((camera.fov * Math.PI) / 360);
+    const fitAxis = camera.aspect < 1 ? Math.max : Math.min;
     const distance =
-      0.98 * Math.min((this.screen.height * scale) / (2 * tan), (this.screen.width * scale) / (2 * tan * camera.aspect));
+      0.98 * fitAxis((this.screen.height * scale) / (2 * tan), (this.screen.width * scale) / (2 * tan * camera.aspect));
     this.screen.object.getWorldPosition(this.screenCentre);
     const offset = new Vector3(0, 0, camera.position.z - distance).sub(this.screenCentre);
     this.root.position.addScaledVector(offset, amount);

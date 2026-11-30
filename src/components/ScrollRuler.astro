@@ -2,7 +2,7 @@
 const ticks = Array.from({ length: 31 }, (_, i) => i % 10 === 0);
 ---
 
-<div id="scroller" aria-hidden="true" class="fixed z-[100] pointer-events-none bottom-[calc(var(--s)*16)] right-3 md:right-auto md:left-1/2 md:-translate-x-1/2">
+<div id="scroller" aria-hidden="true" class="max-md:hidden fixed z-[100] pointer-events-none bottom-[calc(var(--s)*16)] right-3 md:right-auto md:left-1/2 md:-translate-x-1/2">
   <div class="relative flex items-end">
     {ticks.map((long) => (
       <span data-scroller-pin class={`block opacity-0 w-[max(5px,calc(var(--s)*8))] border-l border-line-strong ${long ? 'h-[calc(var(--s)*16)] min-h-3' : 'h-[calc(var(--s)*8)] min-h-1.5'}`} />
