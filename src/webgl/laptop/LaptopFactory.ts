@@ -163,7 +163,7 @@ function ports(): Mesh[] {
     [1, -0.34, 0.19, 0.04],
     [1, -0.1, 0.13, 0.03],
   ];
-  return slots.map(([side, z, length, height]) => box(0.012, height, length, 0.08, 'dark', side * 1.501, 0.07, z));
+  return slots.map(([side, z, length, height]) => box(0.012, height, length, 0.08, 'dark', side * 1.501, 0.088, z));
 }
 
 function fan(): Group {
@@ -219,7 +219,7 @@ function topCase(): Group {
 function walls(): Mesh {
   const ring = roundedRect(new Shape(), 3, 2.05, 0.13);
   ring.holes.push(roundedRect(new Path(), 2.9, 1.95, 0.09));
-  return mesh(slabGeometry(ring, 0.084, 0.001), 0.2, 'metal', 0, 0.09, 0);
+  return mesh(slabGeometry(ring, 0.05, 0.001), 0.2, 'metal', 0, 0.107, 0);
 }
 
 function bezel(): Mesh {
@@ -230,12 +230,12 @@ function bezel(): Mesh {
 
 export function createLaptop(): Group {
   const root = new Group();
-  const feet = [-1.15, 1.15].flatMap((x) => [-0.75, 0.75].map((z) => slab(0.34, 0.024, 0.08, 0.035, 0.1, 'dark', x, -0.058, z)));
+  const feet = [-1.15, 1.15].flatMap((x) => [-0.75, 0.75].map((z) => slab(0.34, 0.024, 0.08, 0.035, 0.1, 'dark', x, 0.023, z)));
   const cells = [-0.4, 0.4].map((x) => box(0.025, 0.006, 0.76, 0.12, 'dark', x, 0.047, 0));
   const lens = mesh(new CylinderGeometry(0.018, 0.018, 0.034, 24), 0.2, 'lens');
 
   root.add(
-    part('bottom_case', 0, 0.05, 0, slab(3, 0.1, 2.05, 0.13, 0.2, 'metal', 0, 0, 0, 0.003), walls(), ...ports(), ...feet),
+    part('bottom_case', 0, 0.05, 0, slab(3, 0.05, 2.05, 0.13, 0.2, 'metal', 0, 0.06, 0, 0.003), walls(), ...ports(), ...feet),
     part('battery', 0, 0.145, 0.5, box(2.4, 0.07, 0.8, 0.34, 'battery'), ...cells),
     part('motherboard', 0, 0.12, -0.45, box(2.8, 0.04, 1, 0.27, 'board')),
     part('cpu', -0.1, 0.16, -0.45, box(0.3, 0.04, 0.3, 0.62, 'chip'), box(0.18, 0.008, 0.18, 0.72, 'metal', 0, 0.022, 0)),
